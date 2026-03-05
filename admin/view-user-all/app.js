@@ -55,7 +55,7 @@ const addUser = (user) => {
   const nameContainer = document.createElement("p");
   nameContainer.textContent = user.Name;
   const coinsContainer = document.createElement("p");
-  coinsContainer.textContent = user.Coins;
+  coinsContainer.textContent = user.Coins.toFixed(1);
   nameAndCoinsContainer.appendChild(nameContainer);
   nameAndCoinsContainer.appendChild(coinsContainer);
   userContainer.appendChild(nameAndCoinsContainer);
@@ -279,7 +279,6 @@ pageLeft.addEventListener("click", handlePageLess);
 pageRight.addEventListener("click", handlePageMore);
 // Default behaviour
 adminPassword = sessionStorage.getItem("adminPassword");
-console.log(adminPassword);
 if (!adminPassword) {
   Router.adminLogin();
 }
