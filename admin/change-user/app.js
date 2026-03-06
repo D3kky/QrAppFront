@@ -36,10 +36,10 @@ const handleChange = async () => {
     method: "PATCH",
     password: adminPassword,
     body: {
-      name: nameInput.value,
-      coins: balanceInput.value,
-      email: emailInput.value,
-      phone: phoneInput.value,
+      name: nameInput.value.trim() === "" ? null : nameInput.value,
+      coins: nameInput.value.trim() === "" ? null : balanceInput.value,
+      email: nameInput.value.trim() === "" ? null : emailInput.value,
+      phone: nameInput.value.trim() === "" ? null : phoneInput.value,
     },
   };
 
