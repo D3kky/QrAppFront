@@ -47,7 +47,7 @@ const handleGetUserInfo = async (e) => {
   const user = await fetchHandler.doRequest(options);
   
   nameElement.textContent = user?.Name;
-  coinsElement.textContent = user?.Coins;
+  coinsElement.textContent = user?.Coins.toFixed(1);
 
   // Setup ids  
 
