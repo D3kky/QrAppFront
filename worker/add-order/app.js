@@ -9,12 +9,10 @@ const [articlesActivateBtn, basketActivateBtn] = document.querySelectorAll(
   ".selection-tab button"
 );
 
-const paginationContainer = document.querySelector(".pagination");
 const rightArrow = document.querySelector(".right-arrow");
 const leftArrow = document.querySelector(".left-arrow");
 
 const articleContainer = document.querySelector(".articles-container");
-const categoriesElem = document.querySelector("#categories");
 
 const wholeRightSide = document.querySelector(".right-side");
 const wholeLeftSide = document.querySelector(".left-side");
@@ -88,13 +86,15 @@ const handleShowBasket = () => {
   wholeLeftSide.classList.add("hidden");
 };
 const handleGetArticles = async () => {
+  // On category change refresh from start
+
   const options = {
     url: `${URL}/articles`,
     method: "GET",
     password: workerPassword,
     queryParams: {
       categoryId: selectItem.value,
-      ps: pageStart,
+      ps: pageStart = 0,
       pc: pageCount,
     },
   };
@@ -153,7 +153,6 @@ const handleConfirmOrder = async (e) => {
   fullValueContainer.textContent = basket.price;
 };
 const handlePaginateRight = () => {
-  console.log("paginating right");
   if(globalArticles.length < pageCount) return;
 
   pageStart ++;

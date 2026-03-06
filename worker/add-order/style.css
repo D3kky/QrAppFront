@@ -6,6 +6,7 @@
   gap: .5rem;
 
   position: sticky;
+  top: 0;
 
   background-color: var(--clr-accent-muted);
   max-width: 70%;
