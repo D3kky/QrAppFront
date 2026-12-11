@@ -76,8 +76,6 @@ const handleGetUsers = async (e) => {
     return -1;
   });
 
-  console.log(globalUsers);
-
   for (let user of globalUsers) {
     populateSelectSingle(user);
   }

@@ -153,7 +153,6 @@ const handleGetAllArticles = async () => {
 const handleChangeSingle = async (singlePackage, operation) => {
   if(!operations.includes(operation)) throw Error("Operation must be of type operation");
   const currArticle = globalArticles.find(e => e._id === singlePackage.id);
-  console.log(singlePackage, operation);
   if(!singlePackage.count) return;
 
 

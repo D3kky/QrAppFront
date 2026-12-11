@@ -20,9 +20,6 @@ const adminPassword = sessionStorage.getItem("adminPassword");
 
 // Handlers
 const handleSendMailAll = async () => {
-  console.log(subject.value);
-  console.log(message.value);
-  console.log(`${URL}/communication/email/all`);
   const options = {
     method: "POST",
     url: `${URL}/communication/email/all`,

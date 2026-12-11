@@ -4,7 +4,6 @@ import { PageShifter } from "./assets/Pageshifter.js";
 
 const isWorker = localStorage.getItem("isWorker")
 const id = getUserIdFromUrl(window.location.search);
-console.log(isWorker, Boolean(isWorker));
 // pages
 const pages = ["empty", "404", "500"];
 const shifter = new PageShifter(pages, "empty");

@@ -39,7 +39,8 @@ export class RequestHandler {
   }
 
   #isInvalidPassword(role) {
-    sessionStorage.setItem("lastPage", window.location.href);
+    this.flash.leaveMessage("Kredencijali nevalidni ili su istekli", "error");
+    if (!window.location.href.includes("login")) sessionStorage.setItem("lastPage", window.location.href);
     switch (role) {
       case "admin": {
         localStorage.removeItem("adminPassword");
@@ -65,7 +66,6 @@ export class RequestHandler {
         },
         body: JSON.stringify(body),
       });
-      console.log(res.status);
       let data;
       try {
         data = await res.json();
@@ -76,7 +76,6 @@ export class RequestHandler {
       const { message } = data || {};
 
       if (!res.ok) {
-        console.log(message);
         return {
           status: res.status,
           message,

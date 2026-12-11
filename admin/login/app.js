@@ -37,8 +37,9 @@ const handleLogin = async () => {
     }
   }
 
-  const res = await requestHandler.doRequest(options, "Uspesno logivanje");
+  await requestHandler.doRequest(options, "Uspesno logivanje");
 }
+
 const handlePasswordToggle = () => {
   showPassword = !showPassword;
   passwordInput.type = showPassword ? "text" : "password";

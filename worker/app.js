@@ -15,7 +15,6 @@ articleNames.forEach(articleName => {
 let password;
 // Init id
 let id;
-console.log(basket);
 // Stup pages
 const pages = ["404", "500", "login-page", "main-page"];
 const pageShifter = new PageShifter(pages, "login-page");
@@ -187,7 +186,6 @@ const handleGetUser = async () => {
   }
 
   if(res.status === 404) {
-    console.log("Hey not found");
     pageShifter.showPageOnly("404");
     return
   }
@@ -203,7 +201,6 @@ const handleAddOrder = async() => {
   let data;
 
   try {
-    console.log("Hey im in");
     const articlesOrdered = basket.reduce((acc, e) => {
       if(e.quantity === 0)
         return acc;
