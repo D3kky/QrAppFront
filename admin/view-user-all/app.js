@@ -156,7 +156,6 @@ const handleDeleteSelect = async (e) => {
   );
 };
 const handleDelete = async (e) => {
-  console.log("Im running");
   e.stopPropagation();
   const userId = e.target.getAttribute("user-id");
   const userContainer = document.querySelector(`.user[user-id="${userId}"]`);
@@ -208,13 +207,11 @@ const handleSelect = (e) => {
   }
 
   const id = e.currentTarget.getAttribute("user-id");
-  console.log(id);
   if (window.innerWidth <= 1024) {
     return Router.adminViewSelectedUser(id);
   }
 
   const selectedUserNew = usersGlobal?.find((e) => e.Id === id);
-  console.log(selectedUserNew);
   // Reset transactions
   handleSeeLess();
   updateSelectedStatus(selectedUserNew);

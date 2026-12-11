@@ -16,7 +16,7 @@ export const Router ={
   },
 // ADMIN
   adminLogin : () => {
-    sessionStorage.setItem("lastPage", window.location.href);
+    if(!window.location.href.includes("login")) sessionStorage.setItem("lastPage", window.location.href);
     window.location.assign(`${basePath}/admin/login/index.html`);
   },
   adminViewAllUsers : () => {
@@ -46,7 +46,7 @@ export const Router ={
 
   // WORKER
   workerLogin: (id) => {
-    sessionStorage.setItem("lastPage", window.location.href);
+    if(!window.location.href.includes("login")) sessionStorage.setItem("lastPage", window.location.href);
     window.location.assign(`${basePath}/worker/login/index.html?id=${id}`);
   },
   workerAdd: (id) => {

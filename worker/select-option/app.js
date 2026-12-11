@@ -26,7 +26,6 @@ chargeOrderButton.addEventListener("click", handleRedirectCharge);
 
 // Default behaviour
 id = getUserIdFromUrl(window.location.search);
-console.log(id);
 if(!id) {
   shifter.showPageOnly("404");
   throw Error("Id not given");

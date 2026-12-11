@@ -92,9 +92,6 @@ const handleCancel = () =>{
 // connect handlers
 confirmButton.addEventListener("click", handleConfirm);
 cancelButton.addEventListener("click", handleCancel);
-categorySelect.addEventListener("change", () => {
-  console.log(categorySelect.value);
-})
 
 // DEFAULT BEHAVIOUR
 id = getUserIdFromUrl(window.location.search);
